@@ -27,8 +27,13 @@ jobs:
           node-version: 20
           cache: npm
 
+      # Install dependencies on every fresh runner.
       - run: npm ci
+      - uses: jwaldrip/stoop@3ee92eb59799621effc4717461ef85944ed4af78 # v0.17.0
+        with:
+          scope: build
       - run: npm run build
+        shell: stoop sh {0}
 
       - uses: actions/upload-pages-artifact@v3
         with:
